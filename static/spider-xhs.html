@@ -35,8 +35,15 @@
     </script>
   </head>
   <body>
+    <div>
     cookies: <input type="text" name="cookies" id="cookies" /><br />
     notes url: <input type="text" name="notes_url" id="notes_url" /><br />
     <input type="button" value="submit" onclick="fetchFile()" />
+    </div>
+    <div>
+      <p>第一步：点开小红书网站的某一篇帖子，然后复制地址栏中的URL。黏贴到notes url中<br /><img src="/static/填写URL和cookie.png"></p>
+      <p>第二步：复制浏览器访问小红书网站的cookies，推荐使用<a href="https://microsoftedge.microsoft.com/addons/detail/cookie-copier/dkkdgflcfheiflfpkelghcgjimnhpafj">Cookie Copier</a>浏览器扩展。黏贴到cookies输入框<br /><img src="/static/cookiecopier.png"></p>
+      <p>第三步：提交。采集完成后会弹出文件下载，下载完成解压即可得到全部信息<br /><img src="/static/下载得到的内容.png"></p>
+    </div>
   </body>
 </html>

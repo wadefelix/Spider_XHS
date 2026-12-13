@@ -6,8 +6,9 @@ import os
 import shutil
 import tempfile
 import os.path as osp
+import mimetypes
 from http.server import HTTPServer, ThreadingHTTPServer, BaseHTTPRequestHandler
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, unquote
 from spider.spider import Data_Spider
 from xhs_utils.xhs_pc import XHSPcAuth
 
@@ -30,7 +31,8 @@ class MyHTTPRequestHandler(BaseHTTPRequestHandler):
             size = fileobj.seek(0, os.SEEK_END)
             fileobj.seek(0)
             self.send_header("Content-Length", str(size))
-            self.send_header("Content-Disposition",
+            if content_type=='application/octet-stream':
+              self.send_header("Content-Disposition",
                              'attachment; filename=xhs-notes.zip')
             self.end_headers()
             shutil.copyfileobj(fileobj, self.wfile)
@@ -87,6 +89,12 @@ class MyHTTPRequestHandler(BaseHTTPRequestHandler):
             self._send_response(500, 'application/json; charset=utf-8',
                                 json.dumps(response))
 
+    def _handle_resource(self, path):
+        '''处理图像等资源'''
+        fn = osp.join('./','.' + unquote(path))
+        mimetype, _ = mimetypes.guess_type(fn)
+        self._send_response(200, mimetype, fileobj=open(fn , 'rb'))
+
     def do_GET(self):
         '''处理GET请求'''
 
@@ -97,6 +105,8 @@ class MyHTTPRequestHandler(BaseHTTPRequestHandler):
 
         if path == '/':
             self._handle_home()
+        elif path.endswith('.png'):
+            self._handle_resource(path)
         else:
             self._handle_404()
 
